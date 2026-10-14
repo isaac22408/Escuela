@@ -1,11 +1,12 @@
-N = abs(int(input("Numero > ")))
-Primo = True 
-for i in range(2, N):
-    if N % i == 0:
-        Primo = False
-        print(i)
-        break
-if Primo:
-    print(f"{N} es primo")
+import math
+def es_primo(n):
+    for i in range(2, math.floor(math.sqrt(n)+1)):
+        if n%i==0:
+            return False
+    return True
+n = int(input("n= "))
+ind = es_primo(n)
+if ind:
+    print("Es primo")
 else:
-    print(f"{N} no es primo")
+    print("No es primo")
