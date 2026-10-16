@@ -18,7 +18,7 @@ while True:
     if 1>Mes or Mes > 12:
         print("Fuera de rango")
         continue 
-    Dia = int(input("Dia = "))
+    Dia = int(input(f"Dia[1,{maxDias(Año,Mes)}] = "))
     if (1>Dia) or (Dia > maxDias(Año,Mes)):
         print("Fuera de rango")
         continue 

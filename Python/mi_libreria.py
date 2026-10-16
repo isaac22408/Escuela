@@ -1,7 +1,7 @@
 import math, time
 def es_perfecto(N):
     C = 0
-    for i in range(1,N +1):
+    for i in range(1,N//2+1):
         if N % i == 0:
             C += i
     if C == N:
