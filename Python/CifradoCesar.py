@@ -22,4 +22,4 @@ def cifrar(frase, mov):
 def descifrar(frase,mov):
     return cifrar(frase,- int(mov))
 
-print(descifrar(cifrar(frase,mov),mov ))
+print(descifrar(out,mov ))
