@@ -1,5 +1,9 @@
+import tkinter
+from tkinter import messagebox
 import numpy as np
 import random
+
+__JuegoTerminado__ = False
 Direcciones = [(1,1),(1,0),(1,-1),(0,1),(0,-1),(-1,1),(-1,0),(-1,-1)]
 def Initialize(dimension: int, numeroMinas :int):
     """Inicia las variantes para un juego de buscaminas
@@ -92,16 +96,79 @@ def ContarMinasAlrededor(x,y, MinasMap):
         if MinasMap[tempx,tempy]:
             count+=1
     return count
-def DibujarMapa(RenderMap):
-    """Dibuja el mapa utilizando "X" como cordenada horizontal y "Y" como cordenada vertical
+def UpdateTk(Botones,RenderMap):
+    for x in range(len(RenderMap)):
+        for y in range(len(RenderMap)):
+            Botones[x,y].config(text=RenderMap[x,y])
+    return
+def ComprobarVictoria(InteractionMap, MinasMap):
+    return np.all(InteractionMap[~MinasMap] == 1)
+def ClickIzquierdo(x,y,InteractionMap,RenderMap,MinasMap,Botones):
+    """Wrapper para la funcion revelar casilla en TK
     Args:
-        RenderMap: Array2D str que contiene como el jugador ve las casillas """
-    #Todo 
+        x (int): Dimencion x de la posicion
+        y (int): Dimencion y de la posicion
+        InteractionMap: Array2D int que representa el estado de las casillas
+        RenderMap: Array2D str que contiene como el jugador ve las casillas 
+        MinasMap: Array2D bool que contiene las ubicaciones de las minas
+        Botones: Lista de botones de TK"""
+    global __JuegoTerminado__
+    if __JuegoTerminado__:
+        return
+    T = RevelarCasilla(x,y,InteractionMap,RenderMap,MinasMap)
+    UpdateTk(Botones,RenderMap)
+    if T == 1:
+        RenderMap[MinasMap] = "M"
+        UpdateTk(Botones,RenderMap)
+        _ = messagebox.showinfo("Buscaminas", "¡Perdiste!")
+        __JuegoTerminado__ = True
+    elif ComprobarVictoria(InteractionMap, MinasMap):
+        _ = messagebox.showinfo("Buscaminas", "¡Ganaste!")
+        __JuegoTerminado__ = True
+def ClickDerecho(x,y,InteractionMap,RenderMap,Botones):
+    """Wrapper para la funcion revelar casilla en TK
+        Args:
+            x (int): Dimencion x de la posicion
+            y (int): Dimencion y de la posicion
+            InteractionMap: Array2D int que representa el estado de las casillas
+            RenderMap: Array2D str que contiene como el jugador ve las casillas 
+            MinasMap: Array2D bool que contiene las ubicaciones de las minas
+            Botones: Lista de botones de TK"""
+    global __JuegoTerminado__
+    if __JuegoTerminado__:
+        return
+    _ = CambiarBandera(x,y,InteractionMap,RenderMap)
+    UpdateTk(Botones,RenderMap)
+    
+def InizializeTK(RenderMap,MinasMap,InteractionMap, NombreDeVentana:str="Buscaminas"):
+    """Inicia la ventana de TKinter basado en las propiedades de RenderMap poniendo de forma inicial el contenido del mismo 
+    Args:
+            InteractionMap: Array2D int que representa el estado de las casillas
+            RenderMap: Array2D str que contiene como el jugador ve las casillas 
+            MinasMap: Array2D bool que contiene las ubicaciones de las minas
+            NombreDeVentana (str): Nombre de la ventana de TKinter(Por defecto es "Buscaminas")
+    Returns:
+            TKRoot
+    """
+    Tamaño = len(RenderMap)
+    root = tkinter.Tk()
+    root.title(NombreDeVentana)
+    tkinter.Label(root,text=NombreDeVentana).grid(row=0,column=0)
+    GameZone = tkinter.Frame(root)
+    Botones = np.zeros((Tamaño,Tamaño), object)
+    GameZone.grid(column=0,row=1,sticky=(tkinter.W,tkinter.E,tkinter.S))
+    for y in range(Tamaño):
+        for x in range(Tamaño):
+            boton = tkinter.Button(GameZone,text=RenderMap[x,y],width=2,height=2,command=lambda cx=x, cy=y: ClickIzquierdo(cx,cy,InteractionMap,RenderMap,MinasMap, Botones))
+            boton.bind("<Button-3>",lambda event, cx=x,cy=y:ClickDerecho(cx,cy,InteractionMap,RenderMap,Botones))
+            boton.grid(row=y,column=x)
+            Botones[x,y] = boton
+    return root
+
 if __name__ == "__main__":
     dimension = 5
-    minas = 2
+    minas = 3
     mapaMinas, MapaInteracciones, MapaRenderizado = Initialize(dimension,minas)
-    #ToDo implementar la logica de juego real y borrar los print 
-    print(RevelarCasilla(0,0,MapaInteracciones,MapaRenderizado,mapaMinas))
-    print(mapaMinas)
-    print(MapaRenderizado)
+    TKRoot = InizializeTK(MapaRenderizado,mapaMinas,MapaInteracciones)
+
+    TKRoot.mainloop()
