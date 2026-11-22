@@ -1,5 +1,6 @@
 import numpy as np
 import random
+Direcciones = [(1,1),(1,0),(1,-1),(0,1),(0,-1),(-1,1),(-1,0),(-1,-1)]
 def Initialize(dimension: int, numeroMinas :int):
     """Inicia las variantes para un juego de buscaminas
     Args:
@@ -10,21 +11,15 @@ def Initialize(dimension: int, numeroMinas :int):
         InteractionMap: arreglo 2d de int que representa las interraciones del jugador y las deribadas
         RenderMap: arreglo 2d de str que contiene lo que el jugador ve evitandolo recalcular en cada ciclo
     """
+    if not (1 <= numeroMinas < dimension**2):
+        raise ValueError("Cantidad de minas invalida")
     MinasMap = np.zeros((dimension,dimension), bool)
     InteractionMap = np.zeros((dimension, dimension), int)
-    RenderMap = np.zeros((dimension,dimension), str)
-    Minas = []
-    for _ in range(numeroMinas):
-        while(True):
-            aleatorio = random.randint(0,dimension**2-1)
-            if aleatorio not in Minas: 
-                Minas.append(aleatorio)
-                break
+    RenderMap = np.full((dimension,dimension),"*", str)
+    Minas = random.sample(range(dimension**2), numeroMinas)
+
     for i in Minas:
         MinasMap[i%dimension,i//dimension] = True
-    for x in range(dimension):
-        for y in range(dimension):
-            RenderMap[x,y] = "*"
     return (MinasMap,InteractionMap,RenderMap)
 def CambiarBandera(x,y,InteractionMap,RenderMap):
     """Coloca o quita una bandera en la posicion indicada en el Interracion map y render map indicados
@@ -69,7 +64,6 @@ def RevelarCasilla(x,y,InteractionMap,RenderMap,MinasMap):
         InteractionMap[x,y]=1
         if alrededor==0:
             RenderMap[x,y]=" "
-            Direcciones = [(1,1),(1,0),(1,-1),(0,1),(0,-1),(-1,1),(-1,0),(-1,-1)]
             for direccion in Direcciones:
                 tempx = x-direccion[0]
                 tempy = y-direccion[1]
@@ -89,7 +83,6 @@ def ContarMinasAlrededor(x,y, MinasMap):
     Returns:
         int: cantidad de minas alrededor de la casilla
     """
-    Direcciones = [(1,1),(1,0),(1,-1),(0,1),(0,-1),(-1,1),(-1,0),(-1,-1)]
     count = 0
     for direccion in Direcciones:
         tempx = x-direccion[0]
@@ -103,11 +96,12 @@ def DibujarMapa(RenderMap):
     """Dibuja el mapa utilizando "X" como cordenada horizontal y "Y" como cordenada vertical
     Args:
         RenderMap: Array2D str que contiene como el jugador ve las casillas """
-    #Todo
+    #Todo 
 if __name__ == "__main__":
     dimension = 5
-    minas = 3
+    minas = 2
     mapaMinas, MapaInteracciones, MapaRenderizado = Initialize(dimension,minas)
+    #ToDo implementar la logica de juego real y borrar los print 
     print(RevelarCasilla(0,0,MapaInteracciones,MapaRenderizado,mapaMinas))
     print(mapaMinas)
     print(MapaRenderizado)
