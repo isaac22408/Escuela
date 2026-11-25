@@ -56,10 +56,6 @@ def RevelarCasilla(x,y,InteractionMap,RenderMap,MinasMap):
     Returns:
         Devuelve 0 si no habia mina, devuelve 1 si habia mina, Devuelve -1 si la casilla tenia bandera o ya estaba revelada
     """
-<<<<<<< HEAD
-=======
-    #Todo
->>>>>>> 39655d47f27f4e1669f9382d4ff4e2e9c48f541e
     TargetStatus = InteractionMap[x,y]
     if(TargetStatus != 0):
         return -1
@@ -100,20 +96,16 @@ def ContarMinasAlrededor(x,y, MinasMap):
             count+=1
     return count
 def UpdateTk(Botones,RenderMap):
-<<<<<<< HEAD
     """Actualiza el texto de los botones para reflejar el estado actual
     Args:
         RenderMap: Array2D str que contiene como el jugador ve las casillas 
         Botones: Lista de botones de TK
     """
-=======
->>>>>>> 39655d47f27f4e1669f9382d4ff4e2e9c48f541e
     for x in range(len(RenderMap)):
         for y in range(len(RenderMap)):
             Botones[x,y].config(text=RenderMap[x,y])
     return
 def ComprobarVictoria(InteractionMap, MinasMap):
-<<<<<<< HEAD
     """Comprueba si se ha ganado la partida
     Args:
         InteractionMap: Array2D int que representa el estado de las casillas
@@ -121,8 +113,6 @@ def ComprobarVictoria(InteractionMap, MinasMap):
     Returns:
         Bool
     """
-=======
->>>>>>> 39655d47f27f4e1669f9382d4ff4e2e9c48f541e
     return np.all(InteractionMap[~MinasMap] == 1)
 def ClickIzquierdo(x,y,InteractionMap,RenderMap,MinasMap,Botones):
     """Wrapper para la funcion revelar casilla en TK
@@ -160,7 +150,6 @@ def ClickDerecho(x,y,InteractionMap,RenderMap,Botones):
         return
     _ = CambiarBandera(x,y,InteractionMap,RenderMap)
     UpdateTk(Botones,RenderMap)
-<<<<<<< HEAD
 def Restart(RenderMap,MinasMap,InteractionMap):
     """Restaura el juego a su estado original y genera nuevas ubicaciones de minas
     Args:
@@ -190,9 +179,6 @@ def RestartTK(RenderMap,MinasMap,InteractionMap,Botones):
         Botones: Lista de botones de TK"""
     Restart(RenderMap,MinasMap,InteractionMap)
     UpdateTk(Botones,RenderMap)
-=======
-    
->>>>>>> 39655d47f27f4e1669f9382d4ff4e2e9c48f541e
 def InizializeTK(RenderMap,MinasMap,InteractionMap, NombreDeVentana:str="Buscaminas"):
     """Inicia la ventana de TKinter basado en las propiedades de RenderMap poniendo de forma inicial el contenido del mismo 
     Args:
